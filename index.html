@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#0a0a0b;color:#f5f5f4;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  ::selection{background:#ff3a2e;color:#fff}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="background:#0a0a0b;min-height:100vh;overflow-x:hidden">
+
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,11,0.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.07)">
+    <a href="#home" style="display:flex;align-items:center;gap:12px">
+      <img src="https://www.mamifitness.it/wp-content/uploads/2025/01/cropped-cropped-logo-mami-bianco-1-120x104.png" alt="Ma.Mi. Fitness" style="height:42px;width:auto;display:block"/>
+    </a>
+    <div style="display:flex;align-items:center;gap:34px">
+      <a href="#centro" style="font-size:14px;font-weight:500;color:#c7c7cc;letter-spacing:0.2px">Il Centro</a>
+      <a href="#attivita" style="font-size:14px;font-weight:500;color:#c7c7cc;letter-spacing:0.2px">Attività</a>
+      <a href="#digitale" style="font-size:14px;font-weight:500;color:#c7c7cc;letter-spacing:0.2px">Digitale</a>
+      <a href="#abbonamenti" style="font-size:14px;font-weight:500;color:#c7c7cc;letter-spacing:0.2px">Abbonamenti</a>
+      <a href="#contatti" style="font-size:14px;font-weight:500;color:#c7c7cc;letter-spacing:0.2px">Contatti</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="#area" style="font-size:13px;font-weight:600;color:#f5f5f4;padding:10px 16px;border:1px solid rgba(255,255,255,0.16);border-radius:999px">Area Membri</a>
+      <a href="#abbonamenti" style="font-size:13px;font-weight:700;color:#fff;background:#ff3a2e;padding:11px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(255,58,46,0.32)">Prova gratuita</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" style="position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 40px 70px;background-image:linear-gradient(180deg,rgba(10,10,11,0.55) 0%,rgba(10,10,11,0.25) 38%,rgba(10,10,11,0.92) 100%),url('https://www.mamifitness.it/wp-content/uploads/2025/07/MAX1546-scaled.jpg');background-size:cover;background-position:center 30%">
+    <div style="max-width:1240px;margin:0 auto;width:100%">
+      <div style="display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid rgba(255,255,255,0.2);border-radius:999px;background:rgba(255,255,255,0.04);margin-bottom:26px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#ff3a2e;box-shadow:0 0 10px #ff3a2e"></span>
+        <span style="font-size:12.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#e7e7ea">Ardea (RM) · Fitness 4.0</span>
+      </div>
+      <h1 style="font-family:'Archivo',sans-serif;font-weight:900;font-size:92px;line-height:0.94;letter-spacing:-1.5px;text-transform:uppercase;max-width:980px;margin-bottom:22px">Un solo centro,<br/><span style="color:#ff3a2e">mille</span> attività.</h1>
+      <p style="font-size:20px;line-height:1.5;color:#c7c7cc;max-width:560px;margin-bottom:36px">Sala pesi, scuola nuoto, corsi, Beauty &amp; SPA e centro medico. Allenati, rilassati e raggiungi i tuoi obiettivi in un unico posto, per tutta la famiglia.</p>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:56px">
+        <a href="#abbonamenti" style="font-size:16px;font-weight:700;color:#fff;background:#ff3a2e;padding:17px 32px;border-radius:999px;box-shadow:0 10px 34px rgba(255,58,46,0.36)">Prenota una prova gratuita</a>
+        <a href="#attivita" style="font-size:16px;font-weight:600;color:#f5f5f4;padding:17px 30px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.03)">Scopri le attività</a>
+      </div>
+      <sc-if value="{{ showStats }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:56px;flex-wrap:wrap">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+            <div>
+              <div style="font-family:'Archivo',sans-serif;font-weight:800;font-size:38px;line-height:1;color:#fff">{{ s.num }}</div>
+              <div style="font-size:13px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:#8a8a8f;margin-top:7px">{{ s.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </header>
+
+  <!-- TRUST / LOGOS -->
+  <section style="border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);background:#0c0c0d">
+    <div style="max-width:1240px;margin:0 auto;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap">
+      <span style="font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#6e6e73">Attrezzature di ultima generazione</span>
+      <div style="display:flex;align-items:center;gap:48px;flex-wrap:wrap">
+        <img src="https://www.mamifitness.it/wp-content/uploads/2025/01/Technogym_Logo.svg-1024x289.png" alt="Technogym" style="height:22px;width:auto;opacity:0.62;filter:brightness(0) invert(1)"/>
+        <img src="https://www.mamifitness.it/wp-content/uploads/2025/08/logo_matrix-1024x308.png" alt="Matrix" style="height:24px;width:auto;opacity:0.62;filter:brightness(0) invert(1)"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTRO / STORIA -->
+  <section id="centro" style="max-width:1240px;margin:0 auto;padding:120px 40px;scroll-margin-top:80px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center">
+      <div style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 80px rgba(0,0,0,0.5)">
+        <img src="https://www.mamifitness.it/wp-content/uploads/2025/07/MAX2726-scaled.jpg" alt="Ma.Mi. Fitness" style="width:100%;height:100%;object-fit:cover;display:block"/>
+      </div>
+      <div>
+        <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff3a2e">Chi siamo</span>
+        <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-0.5px;text-transform:uppercase;margin:18px 0 24px">Dove lo sport rinasce</h2>
+        <p style="font-size:18px;line-height:1.65;color:#b4b4b8;margin-bottom:34px">Ma.Mi. Fitness è molto più di un centro sportivo: è un luogo dove sport, benessere e crescita personale si incontrano ogni giorno, in un ambiente accogliente e professionale dedicato a tutta la famiglia.</p>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.07)">
+              <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;color:#ff3a2e;min-width:34px">{{ p.n }}</span>
+              <span style="font-size:17px;font-weight:600;color:#f5f5f4">{{ p.t }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTIVITA -->
+  <section id="attivita" style="max-width:1240px;margin:0 auto;padding:40px 40px 120px;scroll-margin-top:80px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:20px">
+      <div>
+        <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff3a2e">Le nostre attività</span>
+        <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:52px;line-height:1;letter-spacing:-0.5px;text-transform:uppercase;margin-top:16px">Tutto, sotto un<br/>unico tetto</h2>
+      </div>
+      <p style="font-size:17px;line-height:1.6;color:#9a9a9f;max-width:340px">Sport, salute, benessere e formazione. Scegli il tuo percorso o combinali tutti.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <sc-for list="{{ verticals }}" as="v" hint-placeholder-count="7">
+        <a href="#abbonamenti" style="position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1;display:block;border:1px solid rgba(255,255,255,0.07)">
+          <img src="{{ v.img }}" alt="{{ v.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease"/>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,0) 30%,rgba(10,10,11,0.9) 100%)"></div>
+          <span style="position:absolute;top:16px;left:16px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(255,58,46,0.92);padding:6px 11px;border-radius:999px">{{ v.tag }}</span>
+          <div style="position:absolute;left:20px;right:20px;bottom:18px">
+            <h3 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-0.3px;margin-bottom:6px">{{ v.title }}</h3>
+            <p style="font-size:14.5px;line-height:1.45;color:#c7c7cc">{{ v.desc }}</p>
+          </div>
+        </a>
+      </sc-for>
+      <div style="border-radius:14px;background:#ff3a2e;display:flex;flex-direction:column;justify-content:space-between;padding:24px;aspect-ratio:1/1">
+        <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;line-height:1.05;color:#fff">Non sai da dove iniziare?</span>
+        <div>
+          <p style="font-size:14.5px;line-height:1.45;color:rgba(255,255,255,0.88);margin-bottom:16px">Prenota una prova gratuita: pensiamo noi al resto.</p>
+          <a href="#abbonamenti" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#ff3a2e;background:#fff;padding:11px 18px;border-radius:999px">Prenota ora →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITALE / VALORE -->
+  <sc-if value="{{ showDigital }}" hint-placeholder-val="{{ true }}">
+  <section id="digitale" style="background:#0c0c0d;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);scroll-margin-top:0">
+    <div style="max-width:1240px;margin:0 auto;padding:120px 40px">
+      <div style="text-align:center;max-width:680px;margin:0 auto 60px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff3a2e">Non solo un sito</span>
+        <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:52px;line-height:1.02;letter-spacing:-0.5px;text-transform:uppercase;margin:16px 0 18px">La tua palestra,<br/>finalmente digitale</h2>
+        <p style="font-size:18px;line-height:1.6;color:#a4a4a8">Funzioni che con un sito tradizionale sono impossibili. Più comodità per gli iscritti, più tempo e più incassi per il centro.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px">
+        <sc-for list="{{ features }}" as="f" hint-placeholder-count="4">
+          <div style="background:#141416;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:32px;display:flex;gap:22px;align-items:flex-start">
+            <div style="min-width:52px;height:52px;border-radius:13px;background:rgba(255,58,46,0.12);border:1px solid rgba(255,58,46,0.3);display:flex;align-items:center;justify-content:center;font-size:24px">{{ f.icon }}</div>
+            <div>
+              <h3 style="font-family:'Archivo',sans-serif;font-weight:700;font-size:21px;letter-spacing:-0.2px;margin-bottom:9px">{{ f.title }}</h3>
+              <p style="font-size:15.5px;line-height:1.6;color:#a4a4a8">{{ f.desc }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:18px;background:linear-gradient(120deg,#ff3a2e 0%,#d92414 100%);border-radius:16px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap">
+          <div>
+            <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:40px;line-height:1;color:#fff">10×</div>
+            <div style="font-size:13.5px;font-weight:600;color:rgba(255,255,255,0.85);margin-top:4px">più veloce del<br/>sito attuale</div>
+          </div>
+          <div style="width:1px;height:48px;background:rgba(255,255,255,0.3)"></div>
+          <div>
+            <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:40px;line-height:1;color:#fff">#1</div>
+            <div style="font-size:13.5px;font-weight:600;color:rgba(255,255,255,0.85);margin-top:4px">ottimizzato per<br/>Google &amp; SEO/SEM</div>
+          </div>
+          <div style="width:1px;height:48px;background:rgba(255,255,255,0.3)"></div>
+          <div>
+            <div style="font-family:'Archivo',sans-serif;font-weight:900;font-size:40px;line-height:1;color:#fff">24/7</div>
+            <div style="font-size:13.5px;font-weight:600;color:rgba(255,255,255,0.85);margin-top:4px">iscrizioni e prove<br/>sempre aperte</div>
+          </div>
+        </div>
+        <a href="#area" style="font-size:15px;font-weight:700;color:#ff3a2e;background:#fff;padding:15px 26px;border-radius:999px;white-space:nowrap">Vedi l'area membri →</a>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- GALLERY -->
+  <section style="max-width:1240px;margin:0 auto;padding:120px 40px 100px">
+    <div style="margin-bottom:44px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff3a2e">La struttura</span>
+      <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:52px;line-height:1;letter-spacing:-0.5px;text-transform:uppercase;margin-top:16px">Dai un'occhiata</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="8">
+        <div style="border-radius:12px;overflow:hidden;grid-row:span {{ g.span }};border:1px solid rgba(255,255,255,0.06)">
+          <img src="{{ g.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"/>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ABBONAMENTI -->
+  <section id="abbonamenti" style="background:#0c0c0d;border-top:1px solid rgba(255,255,255,0.06);scroll-margin-top:0">
+    <div style="max-width:1240px;margin:0 auto;padding:110px 40px">
+      <div style="text-align:center;margin-bottom:44px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff3a2e">Abbonamenti</span>
+        <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:52px;line-height:1;letter-spacing:-0.5px;text-transform:uppercase;margin:16px 0 26px">Scegli il tuo piano</h2>
+        <div style="display:inline-flex;padding:5px;background:#141416;border:1px solid rgba(255,255,255,0.1);border-radius:999px;gap:4px">
+          <button onClick="{{ setMonthly }}" style="border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;padding:11px 26px;border-radius:999px;background:{{ mBg }};color:{{ mFg }};transition:all 0.2s">Mensile</button>
+          <button onClick="{{ setAnnual }}" style="border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;padding:11px 26px;border-radius:999px;background:{{ aBg }};color:{{ aFg }};transition:all 0.2s">Annuale <span style="color:#ff3a2e;font-weight:800">−15%</span></button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start">
+        <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+          <div style="background:#141416;border:1px solid {{ p.border }};border-radius:18px;padding:34px;position:relative;box-shadow:{{ p.shadow }}">
+            <sc-if value="{{ p.featured }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:#ff3a2e;padding:7px 16px;border-radius:999px;white-space:nowrap">Più scelto</span>
+            </sc-if>
+            <h3 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#9a9a9f;margin-bottom:18px">{{ p.name }}</h3>
+            <div style="display:flex;align-items:flex-end;gap:6px;margin-bottom:6px">
+              <span style="font-family:'Archivo',sans-serif;font-weight:900;font-size:54px;line-height:0.9;color:#fff">€{{ p.price }}</span>
+              <span style="font-size:15px;font-weight:600;color:#8a8a8f;margin-bottom:7px">/mese</span>
+            </div>
+            <p style="font-size:13.5px;color:#7a7a7f;margin-bottom:26px">{{ p.note }}</p>
+            <div style="display:flex;flex-direction:column;gap:13px;margin-bottom:30px">
+              <sc-for list="{{ p.features }}" as="feat" hint-placeholder-count="4">
+                <div style="display:flex;align-items:flex-start;gap:11px">
+                  <span style="color:#ff3a2e;font-weight:800;font-size:15px;line-height:1.4">✓</span>
+                  <span style="font-size:15px;line-height:1.4;color:#d4d4d8">{{ feat }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <a href="#contatti" style="display:block;text-align:center;font-size:15px;font-weight:700;padding:15px;border-radius:999px;background:{{ p.ctaBg }};color:{{ p.ctaFg }};border:1px solid {{ p.ctaBorder }}">Inizia ora</a>
+          </div>
+        </sc-for>
+      </div>
+      <p style="text-align:center;font-size:13.5px;color:#6e6e73;margin-top:26px">Prezzi indicativi a scopo dimostrativo · Prima prova sempre gratuita</p>
+    </div>
+  </section>
+
+  <!-- RECENSIONI -->
+  <section id="recensioni" style="max-width:1240px;margin:0 auto;padding:120px 40px">
+    <div style="text-align:center;margin-bottom:50px">
+      <span style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ff3a2e">Recensioni</span>
+      <h2 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:52px;line-height:1;letter-spacing:-0.5px;text-transform:uppercase;margin-top:16px">Le parole dei nostri iscritti</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="2">
+        <div style="background:#141416;border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:38px">
+          <div style="font-size:18px;letter-spacing:3px;color:#ff3a2e;margin-bottom:18px">★★★★★</div>
+          <p style="font-size:19px;line-height:1.6;color:#e7e7ea;margin-bottom:26px">"{{ r.text }}"</p>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:46px;height:46px;border-radius:50%;background:#ff3a2e;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;color:#fff">{{ r.initial }}</div>
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#f5f5f4">{{ r.name }}</div>
+              <div style="font-size:13px;color:#8a8a8f">Iscritto · Google Reviews</div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="area" style="max-width:1240px;margin:0 auto;padding:0 40px 120px;scroll-margin-top:90px">
+    <div style="position:relative;border-radius:24px;overflow:hidden;padding:90px 40px;text-align:center;background-image:linear-gradient(180deg,rgba(10,10,11,0.55),rgba(10,10,11,0.82)),url('https://www.mamifitness.it/wp-content/uploads/2025/10/ALE4347-scaled.jpg');background-size:cover;background-position:center 35%">
+      <h2 style="font-family:'Archivo',sans-serif;font-weight:900;font-size:62px;line-height:0.98;letter-spacing:-1px;text-transform:uppercase;max-width:760px;margin:0 auto 20px">Pronto a trasformare il tuo benessere?</h2>
+      <p style="font-size:19px;color:#c7c7cc;max-width:520px;margin:0 auto 36px">Contattaci oggi e inizia il tuo percorso. Il primo passo verso la migliore versione di te.</p>
+      <a href="#contatti" style="display:inline-block;font-size:17px;font-weight:700;color:#fff;background:#ff3a2e;padding:18px 38px;border-radius:999px;box-shadow:0 12px 40px rgba(255,58,46,0.4)">Prenota una prova gratuita</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contatti" style="border-top:1px solid rgba(255,255,255,0.07);background:#0c0c0d;scroll-margin-top:80px">
+    <div style="max-width:1240px;margin:0 auto;padding:70px 40px 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px">
+      <div>
+        <img src="https://www.mamifitness.it/wp-content/uploads/2025/01/cropped-cropped-logo-mami-bianco-1-120x104.png" alt="Ma.Mi. Fitness" style="height:54px;width:auto;margin-bottom:20px"/>
+        <p style="font-size:15px;line-height:1.6;color:#8a8a8f;max-width:300px">Il tuo punto di riferimento per sport, salute, benessere e formazione. Benvenuto nella tua palestra 4.0.</p>
+      </div>
+      <div>
+        <h4 style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6e6e73;margin-bottom:18px">Contatti</h4>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;color:#c7c7cc">
+          <span>Via Pratica di Mare 60<br/>00040 Ardea (RM)</span>
+          <span>Tel: 06.88926221</span>
+          <span>WhatsApp: 329.3785076</span>
+          <span>mami.fitness2023@gmail.com</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6e6e73;margin-bottom:18px">Seguici</h4>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:15px;color:#c7c7cc">
+          <a href="#" style="color:#c7c7cc">Instagram · @ma.mi.fitness_official</a>
+          <a href="#" style="color:#c7c7cc">Facebook · Mami Fitness</a>
+        </div>
+        <a href="#abbonamenti" style="display:inline-block;margin-top:22px;font-size:14px;font-weight:700;color:#fff;background:#ff3a2e;padding:13px 22px;border-radius:999px">Prova gratuita</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding:22px 40px">
+      <div style="max-width:1240px;margin:0 auto;font-size:13px;color:#5a5a5f">© 2026 Ma.Mi. Fitness — Tutti i diritti riservati · Prototipo dimostrativo</div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;showDigital&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showStats&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;billingDefault&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;mensile&quot;,&quot;options&quot;:[&quot;mensile&quot;,&quot;annuale&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { billing: this.props.billingDefault || 'mensile' };
+
+  renderVals() {
+    const base = 'https://www.mamifitness.it/wp-content/uploads/';
+    const annual = this.state.billing === 'annuale';
+    const showDigital = this.props.showDigital ?? true;
+    const showStats = this.props.showStats ?? true;
+
+    const stats = [
+      { num: '2.000+', label: 'mq di centro' },
+      { num: '8', label: 'discipline' },
+      { num: '10+', label: 'trainer qualificati' },
+      { num: 'SPA', label: 'centro benessere' },
+    ];
+
+    const pillars = [
+      { n: '01', t: 'Un luogo dove sentirsi a casa' },
+      { n: '02', t: 'Competenza, empatia, risultati' },
+      { n: '03', t: 'Un centro con un’anima' },
+    ];
+
+    const verticals = [
+      { title: 'Corsi', tag: 'Fitness', desc: 'Spinning, zumba, danza e allenamento su misura.', img: base + '2025/10/ALE4405-scaled.jpg' },
+      { title: 'Bambini', tag: 'Junior', desc: 'Crescere divertendosi tra sport e amicizia.', img: base + '2025/10/ALE4311-scaled.jpg' },
+      { title: 'Scuola Nuoto', tag: 'Acqua', desc: 'Corsi di nuoto per tutte le età con istruttori esperti.', img: base + '2025/10/ALE4559-copia-scaled.jpg' },
+      { title: 'Beauty & SPA', tag: 'Relax', desc: 'Trattamenti estetici e centro benessere.', img: base + '2025/10/ALE8570-scaled.jpg' },
+      { title: 'Centro Medico', tag: 'Salute', desc: 'Recupero, prevenzione e fisioterapia.', img: base + '2025/10/ALE4498-scaled.jpg' },
+      { title: 'Protein Bar', tag: 'Food', desc: 'Frullati proteici e snack sani, pre e post workout.', img: base + '2025/07/MAX1483-scaled.jpg' },
+    ];
+
+    const galleryImgs = [
+      ['2025/07/MAX1550-scaled.jpg', 2], ['2025/07/MAX1485-scaled.jpg', 1],
+      ['2025/07/MAX1488-scaled.jpg', 1], ['2025/10/ALE4243-scaled.jpg', 1],
+      ['2025/07/MAX2725-scaled.jpg', 1], ['2025/07/MAX1573-scaled.jpg', 2],
+      ['2025/10/IMG_1488-scaled.jpg', 1], ['2025/10/IMG_1482-scaled.jpg', 1],
+    ];
+    const gallery = galleryImgs.map(([p, span]) => ({ img: base + p, span }));
+
+    const features = [
+      { icon: '📋', title: 'Schede dal tuo trainer', desc: 'Richiedi e ricevi la scheda di allenamento direttamente dal personal trainer, sempre aggiornata nella tua app.' },
+      { icon: '🔑', title: 'Area membri & rinnovi', desc: 'Stato abbonamento, scadenze, ricevute e check-in con QR. Niente più code in segreteria.' },
+      { icon: '📅', title: 'Prenotazioni in 2 tap', desc: 'Posti ai corsi, lezioni di nuoto e trattamenti SPA prenotabili online, h24.' },
+      { icon: '🚀', title: 'Velocità & visibilità', desc: 'Sito istantaneo e ottimizzato per Google: più persone ti trovano, più iscrizioni arrivano.' },
+    ];
+
+    const reviews = [
+      { initial: 'P', name: 'Patrizia C.', text: 'Un piccolo gioiello. Accogliente, pulito, spazi sfruttati al meglio. Personale gentile e ampia scelta di discipline, dalla sala pesi alla SPA.' },
+      { initial: 'A', name: 'Alex G.', text: 'Ottimo ambiente e personale molto cordiale e professionale. Sala pesi con macchinari di ultima generazione, luogo pulito. Consigliatissimo.' },
+    ];
+
+    const basePlans = [
+      { name: 'Open', monthly: 39, featured: false, features: ['Sala pesi Technogym & Matrix', 'Functional area', 'Spogliatoi & docce', 'App con scheda digitale'] },
+      { name: 'Full', monthly: 59, featured: true, features: ['Tutto di Open', 'Corsi: spinning, zumba, danza', 'Scuola nuoto & corsi in acqua', 'Prenotazione corsi dall’app'] },
+      { name: 'Elite', monthly: 89, featured: false, features: ['Tutto di Full', 'Accesso Beauty & SPA', 'Check-up Centro Medico', 'Personal trainer dedicato'] },
+    ];
+    const plans = basePlans.map(p => {
+      const price = annual ? Math.round(p.monthly * 0.85) : p.monthly;
+      return {
+        name: p.name,
+        price,
+        featured: p.featured,
+        features: p.features,
+        note: annual ? `€${price * 12} fatturati ogni anno` : 'Nessun vincolo, disdici quando vuoi',
+        border: p.featured ? '1px solid rgba(255,58,46,0.5)' : '1px solid rgba(255,255,255,0.08)',
+        shadow: p.featured ? '0 24px 60px rgba(255,58,46,0.16)' : 'none',
+        ctaBg: p.featured ? '#ff3a2e' : 'transparent',
+        ctaFg: p.featured ? '#fff' : '#f5f5f4',
+        ctaBorder: p.featured ? '#ff3a2e' : 'rgba(255,255,255,0.18)',
+      };
+    });
+
+    return {
+      showDigital, showStats, stats, pillars, verticals, gallery, features, reviews, plans,
+      setMonthly: () => this.setState({ billing: 'mensile' }),
+      setAnnual: () => this.setState({ billing: 'annuale' }),
+      mBg: annual ? 'transparent' : '#ff3a2e',
+      mFg: annual ? '#a1a1a6' : '#fff',
+      aBg: annual ? '#ff3a2e' : 'transparent',
+      aFg: annual ? '#fff' : '#a1a1a6',
+    };
+  }
+}
+</script>
+</body>
+</html>
